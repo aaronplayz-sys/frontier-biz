@@ -58,6 +58,10 @@ exclude:
   - package.json
   - package-lock.json
   - docker-compose.yml
+  - compose.yaml
+  - compose.dev.yaml
+  - compose.prod.yaml
+  - scripts/
   - .jekyll-cache/
   - _site/
 
