@@ -2,7 +2,7 @@ name: frontier-biz
 
 services:
   jekyll:
-    image: frontier-biz:1.2.0
+    image: frontier-biz:2.0.0
 
     build:
       context: .

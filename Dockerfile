@@ -5,7 +5,7 @@ ARG APP_UID=1000
 ARG APP_GID=1000
 
 LABEL org.opencontainers.image.authors="aaronplayz-sys" \
-      org.opencontainers.image.descripption="Docker image for Frontier Biz guides" \
+      org.opencontainers.image.description="Docker image for Frontier Biz guides" \
       org.opencontainers.image.version="2.0.0"
 
 # Dependencies
@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     zlib1g-dev && \
     sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen && \
     locale-gen && \
-    rm -rf /var/lib/apt/lists/* var/cache/apt/archives/*
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
 # Environment
 ENV EXECJS_RUNTIME=Node \
@@ -67,11 +67,16 @@ COPY --chown=jekyll:jekyll . .
 RUN sed -i 's/\r$//' bin/entrypoint.sh && \
     install -m 0755 bin/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-# Ensure application files are owned by the non-root user
+# Create the paths Jekyll writes to and give them to the non-root user.
+# The source files are already owned by jekyll through COPY --chown, and the
+# app directory itself was chowned when it was created. Avoid a recursive chown
+# here: it copies every file, including node_modules, into a new image layer.
 RUN mkdir -p \
         /usr/src/app/.jekyll-cache \
         /usr/src/app/_site \
-    && chown -R jekyll:jekyll /usr/src/app
+    && chown jekyll:jekyll \
+        /usr/src/app/.jekyll-cache \
+        /usr/src/app/_site
 
 # Drop to non-root user
 USER jekyll
