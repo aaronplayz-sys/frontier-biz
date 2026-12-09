@@ -12,7 +12,9 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  # Let a running deployment finish. Cancelling one midway can leave the site
+  # in a failed state; later runs wait in the queue instead.
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -36,11 +38,12 @@ jobs:
           cache-version: 0
 
       # 2. Cache processed images
-      # This saves the generated .webp files so they aren't re-built every time
+      # This saves the generated .webp files so they aren't re-built every time.
+      # The images live in subfolders, so the pattern must match them too.
       - name: Cache ImageMagick Outputs
         uses: actions/cache@v6
         with:
-          path: assets/img/*.webp
+          path: assets/img/**/*.webp
           key: ${{ runner.os }}-imagemagick-${{ hashFiles('assets/img/**/*') }}
           restore-keys: |
             ${{ runner.os }}-imagemagick-
