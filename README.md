@@ -27,10 +27,10 @@ After building for the first time you can drop the `--build` from the command
 ```BASH
 docker compose -f compose.yaml -f compose.prod.yaml up -d
 ```
-Site will be avaliable at port 4000. 
+Site will be available at port 4000. 
 
 ### Development
-If your making changes and want to see them get processsed use development mode. The command is simular to production mode.
+If you're making changes and want to see them processed, use development mode. The command is similar to production mode.
 
 ```BASH
 docker compose -f compose.yaml -f compose.dev.yaml up --build

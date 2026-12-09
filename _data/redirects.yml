@@ -4,19 +4,19 @@
 
 redirects:
   - from: /pilotguide/
-    to: /guides/frontier-defense/pilot/
+    to: /frontier-defense/pilot/
     reason: Legacy Pilot index; its source material was predominantly Frontier Defense oriented.
   - from: /titanguide/
-    to: /guides/frontier-defense/titan/
+    to: /frontier-defense/titan/
     reason: Legacy Titan index; existing Titan guides were Frontier Defense focused.
   - from: /enemyguide/
-    to: /guides/frontier-defense/enemies/
+    to: /frontier-defense/enemies/
     reason: Legacy Enemy index; enemy unit guides and wave references are Frontier Defense content.
   - from: /mapguide/
-    to: /guides/frontier-defense/maps/
+    to: /frontier-defense/maps/
     reason: Legacy Map index; the original map guides describe Frontier Defense.
   - from: /multiplayer-callouts/
-    to: /guides/multiplayer/maps/
+    to: /multiplayer/maps/
     reason: The combined callout article is being split into individual Multiplayer map guides.
   - from: /pilotguide/universal-mechanics-abilities/
     to: /guides/frontier-defense/pilot/universal-mechanics/
