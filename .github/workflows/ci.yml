@@ -5,6 +5,10 @@ on:
     branches: ["main"]
   pull_request:
 
+# The jobs only read the repository.
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,16 +25,17 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4.7" 
-          bundler-cache: true 
-          cache-version: 1 
+          ruby-version: "3.4.10"
+          bundler-cache: true
+          cache-version: 1
 
-      # Cache the generated .webp files so you don't waste CI time 
+      # Cache the generated .webp files so you don't waste CI time
       # re-converting images that haven't changed.
+      # The images live in subfolders, so the pattern must match them too.
       - name: Cache ImageMagick Outputs
         uses: actions/cache@v6
         with:
-          path: assets/img/*.webp
+          path: assets/img/**/*.webp
           key: ${{ runner.os }}-imagemagick-${{ hashFiles('assets/img/**/*') }}
           restore-keys: |
             ${{ runner.os }}-imagemagick-
@@ -39,3 +44,29 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+
+  # Checks the container setup: lint the Dockerfile, make sure the image builds,
+  # and make sure both Compose environments are valid.
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Fail on errors only. Warnings such as unpinned apt versions are reported
+      # in the log but do not fail the job.
+      - name: Lint Dockerfile
+        run: |
+          docker run --rm -i hadolint/hadolint:v2.12.0 \
+            hadolint --failure-threshold error - < Dockerfile
+
+      - name: Build image
+        run: docker build --tag frontier-biz:ci .
+        env:
+          DOCKER_BUILDKIT: 1
+
+      - name: Validate Compose files
+        run: |
+          docker compose -f compose.yaml -f compose.dev.yaml config --quiet
+          docker compose -f compose.yaml -f compose.prod.yaml config --quiet
