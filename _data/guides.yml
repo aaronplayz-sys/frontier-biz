@@ -96,9 +96,9 @@
   description: "Credits, purchases, Armory equipment, and resource management during Frontier Defense matches."
   modes: [frontier-defense]
   categories: [fd-pilot]
-  status: planned
+  status: published
   source_status: existing
-  migration_status: not_started
+  migration_status: migrated
   source_paths: [pilotguide/economy-armory.md]
   permalink: /guides/frontier-defense/pilot/economy-armory/
 
