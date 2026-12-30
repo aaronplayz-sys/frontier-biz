@@ -48,7 +48,7 @@ A few practical ways to work toward weapon levels:
 - **Use other damage sources strategically:** Anti-Titan weapons and your Auto-Titan can help weaken targets, leaving you an opportunity to finish them with the weapon you are leveling.
 - **Contribute to Titan kills:** The source describes Titan kill assists as providing the same level-chunk amount as a kill.
 
-The original guide also reports that Auto-Titan kills may award weapon progress even when the on-screen notification prioritizes the Auto-Titan's weapon. That behavior was marked as needing more testing, so it should be treated as unverified.
+> The original guide also reports that Auto-Titan kills may award weapon progress even when the on-screen notification prioritizes the Auto-Titan's weapon. That behavior was marked as needing more testing, so it should be treated as unverified.
 
 ## Progress Notifications
 
